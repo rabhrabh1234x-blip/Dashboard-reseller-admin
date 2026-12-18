@@ -1,92 +1,328 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RABH VIP — بوابة الدخول</title>
+  <title>DRIP CLINT — لوحة التحكم</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          colors: { brand: { 500: '#6366f1', 600: '#4f46e5' } }
-        }
-      }
-    };
-  </script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #1f0a1d 0%, #0b0b12 65%);
+      color: #f4f4f6;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      background: rgba(19, 19, 31, 0.88);
+      border: 1px solid rgba(225, 29, 72, 0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .neon-btn {
+      background: linear-gradient(135deg, #e11d48, #7e22ce);
+    }
+    .neon-btn:hover {
+      filter: brightness(1.08);
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+<body class="p-4 sm:p-6">
+  <div class="max-w-4xl mx-auto space-y-5">
+    <!-- شاشة تسجيل الدخول -->
+    <section id="loginView" class="card rounded-2xl p-6 max-w-md mx-auto mt-10 space-y-5">
+      <div class="text-center space-y-1">
+        <div class="text-xs uppercase tracking-widest text-rose-400 font-semibold">LOCKED PRODUCT</div>
+        <h1 class="text-2xl font-extrabold text-white">DRIP CLINT</h1>
+        <p class="text-sm text-zinc-400">دخول الأدمن بمفتاح الأونر أو بحساب الإدارة</p>
+      </div>
 
-  <div class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950/60">
-    <div class="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
-      <div class="flex items-center gap-3 mb-6">
-        <div class="w-11 h-11 rounded-xl bg-indigo-600 flex items-center justify-center font-extrabold text-lg shadow-lg shadow-indigo-600/30">R</div>
-        <div>
-          <h1 class="text-xl font-bold text-white">RABH VIP</h1>
-          <p class="text-xs text-slate-400">Owner & Reseller Admin Portal</p>
-        </div>
+      <div class="grid grid-cols-2 gap-2 bg-zinc-900/80 p-1 rounded-xl border border-zinc-800">
+        <button id="tabKeyLogin" type="button" class="py-2 rounded-lg text-sm font-bold bg-rose-600 text-white">دخول بمفتاح</button>
+        <button id="tabPassLogin" type="button" class="py-2 rounded-lg text-sm font-bold text-zinc-300">حساب الأونر/أدمن</button>
       </div>
-      <form id="login-form" class="space-y-4">
-        <div>
-          <label class="block text-sm font-medium text-slate-300 mb-1.5">اسم المستخدم</label>
-          <input id="login-username" type="text" required autocomplete="username" placeholder="أدخل اسم المستخدم"
-            class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-slate-300 mb-1.5">كلمة المرور</label>
-          <input id="login-password" type="password" required autocomplete="current-password" placeholder="أدخل كلمة المرور"
-            class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
-        </div>
-        <div id="login-error" class="hidden rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs px-3.5 py-2.5"></div>
-        <button type="submit" id="login-btn"
-          class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] transition font-semibold py-2.5 text-sm text-white shadow-lg shadow-indigo-600/25">
-          دخول
-        </button>
+
+      <form id="keyLoginForm" class="space-y-3">
+        <label class="block text-sm text-zinc-300">مفتاح الأونر (8 أرقام)</label>
+        <input id="licenseKeyInput" type="text" inputmode="numeric" maxlength="8" required
+          placeholder="مثال: 12345678"
+          class="w-full rounded-xl bg-zinc-900 border border-zinc-700 px-4 py-3 text-center tracking-widest text-lg focus:outline-none focus:border-rose-500" />
+        <button type="submit" class="w-full neon-btn py-3 rounded-xl font-bold text-white">دخول لوحة الأدمن</button>
       </form>
-      <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-        <a href="/owner" class="hover:text-indigo-400">لوحة الأونر</a>
-        <a href="/admin" class="hover:text-indigo-400">لوحة الأدمن</a>
+
+      <form id="passLoginForm" class="space-y-3 hidden">
+        <input id="usernameInput" type="text" required placeholder="اسم المستخدم"
+          class="w-full rounded-xl bg-zinc-900 border border-zinc-700 px-4 py-2.5 text-sm focus:outline-none focus:border-rose-500" />
+        <input id="passwordInput" type="password" required placeholder="كلمة المرور"
+          class="w-full rounded-xl bg-zinc-900 border border-zinc-700 px-4 py-2.5 text-sm focus:outline-none focus:border-rose-500" />
+        <button type="submit" class="w-full neon-btn py-3 rounded-xl font-bold text-white">تسجيل الدخول</button>
+      </form>
+
+      <p id="loginMsg" class="text-center text-sm text-rose-400 min-h-[1.25rem]"></p>
+    </section>
+
+    <!-- لوحة التحكم الرئيسية -->
+    <section id="dashView" class="hidden space-y-5">
+      <header class="card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs text-rose-400 font-bold">DRIP CLINT</div>
+          <h2 id="userBadge" class="text-lg font-extrabold">لوحة الأدمن</h2>
+          <p id="balanceBadge" class="text-xs text-emerald-400">الرصيد: $0.00</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="tabGenerate" type="button" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white">Generate Key</button>
+          <button id="tabReset" type="button" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-zinc-800 text-zinc-200">Reset Key</button>
+          <button id="tabHistory" type="button" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-zinc-800 text-zinc-200">History</button>
+          <button id="logoutBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-bold border border-zinc-700 text-zinc-300">خروج</button>
+        </div>
+      </header>
+
+      <!-- تبويب توليد المفتاح (في المنتصف) -->
+      <div id="panelGenerate" class="card rounded-2xl p-6 max-w-lg mx-auto space-y-4">
+        <div class="text-center space-y-1">
+          <div class="text-xs text-purple-300 font-semibold">اسم المفتاح الثابت</div>
+          <div class="inline-block px-4 py-1.5 rounded-full bg-rose-950/80 border border-rose-500/40 text-rose-200 font-extrabold text-base">
+            DRIP CLINT
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">المدة</label>
+            <select id="planSelect" class="w-full rounded-xl bg-zinc-900 border border-zinc-700 px-3 py-2.5 text-sm">
+              <option value="1d">يوم واحد (1d)</option>
+              <option value="3d">3 أيام (3d)</option>
+              <option value="15d">15 يوماً (15d)</option>
+              <option value="30d" selected>30 يوماً (30d)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">النوع</label>
+            <select id="typeSelect" class="w-full rounded-xl bg-zinc-900 border border-zinc-700 px-3 py-2.5 text-sm">
+              <option value="VIP" selected>VIP</option>
+              <option value="Gold">Gold</option>
+              <option value="Pro">Pro</option>
+              <option value="Trial">Trial</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="generateKeyBtn" type="button" class="w-full neon-btn py-3.5 rounded-xl font-extrabold text-white text-base">
+          Generat A Key
+        </button>
+
+        <div id="generatedBox" class="hidden rounded-xl bg-zinc-950 border border-emerald-500/40 p-4 text-center space-y-2">
+          <div class="text-xs text-zinc-400">المفتاح الجديد (DRIP CLINT)</div>
+          <div id="generatedKeyText" class="text-2xl font-mono font-extrabold text-emerald-400 tracking-widest"></div>
+          <button id="copyKeyBtn" type="button" class="px-4 py-1.5 rounded-lg bg-zinc-800 text-xs font-bold text-white">نسخ المفتاح</button>
+        </div>
+        <p id="genMsg" class="text-center text-sm text-rose-400"></p>
       </div>
-    </div>
+
+      <!-- تبويب Reset Key -->
+      <div id="panelReset" class="card rounded-2xl p-5 hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-base">Reset Key — إعادة تعيين المفاتيح</h3>
+          <button id="refreshKeysBtn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-800 text-xs font-bold">تحديث</button>
+        </div>
+        <div id="keysList" class="space-y-2 text-sm"></div>
+      </div>
+
+      <!-- تبويب History -->
+      <div id="panelHistory" class="card rounded-2xl p-5 hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-base">History — سجل العمليات</h3>
+          <button id="refreshHistoryBtn" type="button" class="px-3 py-1.5 rounded-lg bg-zinc-800 text-xs font-bold">تحديث</button>
+        </div>
+        <div id="historyList" class="space-y-2 text-sm"></div>
+      </div>
+    </section>
   </div>
+
   <script>
     const $ = (id) => document.getElementById(id);
-    function redirectByRole(admin) {
-      if (admin.role === 'Owner' || admin.role === 'Super Admin') location.href = '/owner';
-      else location.href = '/admin';
+    const loginView = $("loginView");
+    const dashView = $("dashView");
+
+    function setTab(name) {
+      $("panelGenerate").classList.toggle("hidden", name !== "generate");
+      $("panelReset").classList.toggle("hidden", name !== "reset");
+      $("panelHistory").classList.toggle("hidden", name !== "history");
+
+      $("tabGenerate").className = "px-3.5 py-2 rounded-xl text-sm font-bold " + (name === "generate" ? "bg-rose-600 text-white" : "bg-zinc-800 text-zinc-200");
+      $("tabReset").className = "px-3.5 py-2 rounded-xl text-sm font-bold " + (name === "reset" ? "bg-rose-600 text-white" : "bg-zinc-800 text-zinc-200");
+      $("tabHistory").className = "px-3.5 py-2 rounded-xl text-sm font-bold " + (name === "history" ? "bg-rose-600 text-white" : "bg-zinc-800 text-zinc-200");
+
+      if (name === "reset") loadKeys();
+      if (name === "history") loadHistory();
     }
-    $('login-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const err = $('login-error');
-      err.classList.add('hidden');
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        ...opts
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "حدث خطأ في الطلب.");
+      return data;
+    }
+
+    async function refreshMe() {
       try {
-        const res = await fetch('/api/auth/login', {
-          method: 'POST', credentials: 'include',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username: $('login-username').value.trim(), password: $('login-password').value })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || 'فشل تسجيل الدخول');
-        redirectByRole(data.admin);
-      } catch (ex) {
-        err.textContent = ex.message;
-        err.classList.remove('hidden');
+        const me = await api("/api/admin/me");
+        loginView.classList.add("hidden");
+        dashView.classList.remove("hidden");
+        const bal = (Number(me.admin?.balance_cents || 0) / 100).toFixed(2);
+        $("userBadge").textContent = `${me.admin?.username || "Admin"} (${me.admin?.role || "Admin"})`;
+        $("balanceBadge").textContent = `الرصيد: $${bal}`;
+      } catch {
+        loginView.classList.remove("hidden");
+        dashView.classList.add("hidden");
       }
-    });
-    (async () => {
+    }
+
+    $("tabKeyLogin").onclick = () => {
+      $("tabKeyLogin").className = "py-2 rounded-lg text-sm font-bold bg-rose-600 text-white";
+      $("tabPassLogin").className = "py-2 rounded-lg text-sm font-bold text-zinc-300";
+      $("keyLoginForm").classList.remove("hidden");
+      $("passLoginForm").classList.add("hidden");
+    };
+
+    $("tabPassLogin").onclick = () => {
+      $("tabPassLogin").className = "py-2 rounded-lg text-sm font-bold bg-rose-600 text-white";
+      $("tabKeyLogin").className = "py-2 rounded-lg text-sm font-bold text-zinc-300";
+      $("passLoginForm").classList.remove("hidden");
+      $("keyLoginForm").classList.add("hidden");
+    };
+
+    $("keyLoginForm").onsubmit = async (e) => {
+      e.preventDefault();
+      $("loginMsg").textContent = "";
       try {
-        const r = await fetch('/api/auth/me', { credentials: 'include' });
-        if (r.ok) {
-          const d = await r.json();
-          if (d?.admin) redirectByRole(d.admin);
+        await api("/api/auth/key-login", {
+          method: "POST",
+          body: JSON.stringify({ license_key: $("licenseKeyInput").value.trim() })
+        });
+        await refreshMe();
+      } catch (err) {
+        $("loginMsg").textContent = err.message;
+      }
+    };
+
+    $("passLoginForm").onsubmit = async (e) => {
+      e.preventDefault();
+      $("loginMsg").textContent = "";
+      try {
+        await api("/api/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            username: $("usernameInput").value.trim(),
+            password: $("passwordInput").value
+          })
+        });
+        await refreshMe();
+      } catch (err) {
+        $("loginMsg").textContent = err.message;
+      }
+    };
+
+    $("generateKeyBtn").onclick = async () => {
+      $("genMsg").textContent = "";
+      try {
+        const data = await api("/api/admin/keys/generate", {
+          method: "POST",
+          body: JSON.stringify({
+            plan_code: $("planSelect").value,
+            key_type: $("typeSelect").value
+          })
+        });
+        $("generatedBox").classList.remove("hidden");
+        $("generatedKeyText").textContent = data.key;
+        await refreshMe();
+      } catch (err) {
+        $("genMsg").textContent = err.message;
+      }
+    };
+
+    $("copyKeyBtn").onclick = async () => {
+      const txt = $("generatedKeyText").textContent.trim();
+      if (!txt) return;
+      await navigator.clipboard?.writeText(txt).catch(() => {});
+      $("copyKeyBtn").textContent = "تم النسخ";
+      setTimeout(() => { $("copyKeyBtn").textContent = "نسخ المفتاح"; }, 1500);
+    };
+
+    async function loadKeys() {
+      const box = $("keysList");
+      box.innerHTML = "<div class='text-zinc-400'>جاري التحميل...</div>";
+      try {
+        const data = await api("/api/admin/keys");
+        const keys = data.keys || [];
+        if (!keys.length) {
+          box.innerHTML = "<div class='text-zinc-400'>لا توجد مفاتيح بعد.</div>";
+          return;
         }
-      } catch (_) {}
-    })();
+        box.innerHTML = keys.map((k) => `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-zinc-900/90 border border-zinc-800">
+            <div>
+              <div class="font-mono font-bold text-white">${k.key_prefix} — <span class="text-rose-300">DRIP CLINT</span></div>
+              <div class="text-xs text-zinc-400">النوع: ${k.key_type || "VIP"} | الحالة: ${k.status}</div>
+            </div>
+            ${k.status === "active"
+              ? `<button onclick="resetKey('${k.id}')" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-bold">Reset Key</button>`
+              : `<span class="text-xs text-zinc-500">ملغي</span>`}
+          </div>
+        `).join("");
+      } catch (err) {
+        box.innerHTML = `<div class="text-rose-400">${err.message}</div>`;
+      }
+    }
+
+    window.resetKey = async (id) => {
+      try {
+        const data = await api(`/api/admin/keys/${encodeURIComponent(id)}/reset`, { method: "POST" });
+        alert(`تم إعادة التعيين. المفتاح الجديد: ${data.key}`);
+        await loadKeys();
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+
+    async function loadHistory() {
+      const box = $("historyList");
+      box.innerHTML = "<div class='text-zinc-400'>جاري التحميل...</div>";
+      try {
+        const data = await api("/api/admin/history");
+        const rows = data.history || [];
+        if (!rows.length) {
+          box.innerHTML = "<div class='text-zinc-400'>لا يوجد سجل عمليات بعد.</div>";
+          return;
+        }
+        box.innerHTML = rows.map((r) => `
+          <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-rose-300">${r.action}</div>
+              <div class="text-xs text-zinc-400">${new Date(r.created_at).toLocaleString("ar-DZ")}</div>
+            </div>
+            <div class="text-xs font-mono text-zinc-300">${r.target_id || ""}</div>
+          </div>
+        `).join("");
+      } catch (err) {
+        box.innerHTML = `<div class="text-rose-400">${err.message}</div>`;
+      }
+    }
+
+    $("refreshKeysBtn").onclick = loadKeys;
+    $("refreshHistoryBtn").onclick = loadHistory;
+    $("tabGenerate").onclick = () => setTab("generate");
+    $("tabReset").onclick = () => setTab("reset");
+    $("tabHistory").onclick = () => setTab("history");
+
+    $("logoutBtn").onclick = async () => {
+      await api("/api/auth/logout", { method: "POST" }).catch(() => {});
+      location.reload();
+    };
+
+    refreshMe();
   </script>
 </body>
 </html>
