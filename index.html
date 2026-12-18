@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RABH VIP — بوابة الدخول</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { 500: '#6366f1', 600: '#4f46e5' } }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <div class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950/60">
+    <div class="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-xl bg-indigo-600 flex items-center justify-center font-extrabold text-lg shadow-lg shadow-indigo-600/30">R</div>
+        <div>
+          <h1 class="text-xl font-bold text-white">RABH VIP</h1>
+          <p class="text-xs text-slate-400">Owner & Reseller Admin Portal</p>
+        </div>
+      </div>
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-1.5">اسم المستخدم</label>
+          <input id="login-username" type="text" required autocomplete="username" placeholder="أدخل اسم المستخدم"
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-1.5">كلمة المرور</label>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="أدخل كلمة المرور"
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div id="login-error" class="hidden rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs px-3.5 py-2.5"></div>
+        <button type="submit" id="login-btn"
+          class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] transition font-semibold py-2.5 text-sm text-white shadow-lg shadow-indigo-600/25">
+          دخول
+        </button>
+      </form>
+      <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <a href="/owner" class="hover:text-indigo-400">لوحة الأونر</a>
+        <a href="/admin" class="hover:text-indigo-400">لوحة الأدمن</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    function redirectByRole(admin) {
+      if (admin.role === 'Owner' || admin.role === 'Super Admin') location.href = '/owner';
+      else location.href = '/admin';
+    }
+    $('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = $('login-error');
+      err.classList.add('hidden');
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST', credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: $('login-username').value.trim(), password: $('login-password').value })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'فشل تسجيل الدخول');
+        redirectByRole(data.admin);
+      } catch (ex) {
+        err.textContent = ex.message;
+        err.classList.remove('hidden');
+      }
+    });
+    (async () => {
+      try {
+        const r = await fetch('/api/auth/me', { credentials: 'include' });
+        if (r.ok) {
+          const d = await r.json();
+          if (d?.admin) redirectByRole(d.admin);
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>

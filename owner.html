@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RABH VIP — لوحة الأونر (Owner)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { 500: '#6366f1', 600: '#4f46e5' } }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <div id="app-shell" class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden"></div>
+    <aside id="sidebar" class="fixed lg:static inset-y-0 right-0 z-40 w-72 max-w-[85vw] bg-slate-900 border-l border-slate-800 flex flex-col transform translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="h-16 px-5 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-bold">R</div>
+          <div>
+            <div class="font-bold text-sm text-white">RABH VIP Owner</div>
+            <div id="owner-badge" class="text-[11px] text-emerald-400">متصل</div>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" class="lg:hidden p-2 rounded-lg text-slate-400 hover:bg-slate-800">✕</button>
+      </div>
+      <nav class="flex-1 p-3 space-y-1">
+        <button data-sec="overview" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-indigo-600 text-white"><span>📊</span><span>النظرة العامة</span></button>
+        <button data-sec="admins" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80"><span>👥</span><span>الأدمنز والأرصدة</span></button>
+        <button data-sec="pricing" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80"><span>💲</span><span>أسعار الباقات</span></button>
+        <button data-sec="keys" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80"><span>🔑</span><span>إنشاء ومراقبة المفاتيح</span></button>
+        <button data-sec="tx" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80"><span>📜</span><span>سجل الأرصدة</span></button>
+      </nav>
+      <div class="p-3 border-t border-slate-800">
+        <button id="logout-btn" class="w-full py-2.5 rounded-xl text-sm font-medium bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 border border-rose-500/30">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-slate-900/80 backdrop-blur border-b border-slate-800 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <button id="open-sidebar-btn" class="lg:hidden p-2.5 rounded-xl bg-slate-800 text-white">☰</button>
+          <h2 id="page-title" class="text-base sm:text-lg font-bold text-white">النظرة العامة</h2>
+        </div>
+        <a href="/admin" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-indigo-300">معاينة لوحة الأدمن</a>
+      </header>
+
+      <div id="toast" class="hidden mx-4 sm:mx-6 mt-4 rounded-xl px-4 py-3 text-sm border"></div>
+
+      <main class="flex-1 p-4 sm:p-6 space-y-6 max-w-7xl w-full mx-auto">
+        <section id="sec-overview" class="space-y-6">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5"><div class="text-xs text-slate-400">عدد الأدمنز</div><div id="st-admins" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0</div></div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5"><div class="text-xs text-emerald-400">مجموع أرصدة الأدمنز</div><div id="st-balances" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">$0.00</div></div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5"><div class="text-xs text-indigo-400">إجمالي المفاتيح</div><div id="st-keys" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0</div></div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5"><div class="text-xs text-amber-400">إجمالي استهلاك الأدمنز</div><div id="st-spent" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">$0.00</div></div>
+          </div>
+        </section>
+
+        <section id="sec-admins" class="hidden space-y-6">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+            <h3 class="font-bold text-white mb-1">إنشاء حساب أدمن جديد وتحديد رصيده</h3>
+            <p class="text-xs text-slate-400 mb-4">الرصيد الابتدائي يظهر مباشرة في لوحة الأدمن ويمكن شحنه أو تعديله لاحقاً.</p>
+            <form id="create-admin-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input id="new-adm-user" type="text" required placeholder="اسم المستخدم" class="rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white" />
+              <input id="new-adm-pass" type="password" required minlength="4" placeholder="كلمة المرور" class="rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white" />
+              <input id="new-adm-bal" type="number" step="0.01" min="0" value="10" placeholder="الرصيد الابتدائي ($)" class="rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white" />
+              <button type="submit" class="rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold py-2.5 px-4 text-sm text-white">إنشاء أدمن برصيد</button>
+            </form>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-800"><h3 class="font-bold text-white">قائمة الأدمنز</h3></div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-right">
+                <thead class="bg-slate-950/60 text-slate-400 text-xs">
+                  <tr><th class="px-4 py-3">المستخدم</th><th class="px-4 py-3">الدور</th><th class="px-4 py-3">الرصيد</th><th class="px-4 py-3">المفاتيح</th><th class="px-4 py-3">الاستهلاك</th><th class="px-4 py-3">شحن / حذف</th></tr>
+                </thead>
+                <tbody id="admins-tbody" class="divide-y divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-pricing" class="hidden">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-800"><h3 class="font-bold text-white">تسعير الباقات (الافتراضي: 1d=$1، 3d=$2.5، 15d=$5، 30d=$7)</h3></div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-right">
+                <thead class="bg-slate-950/60 text-slate-400 text-xs">
+                  <tr><th class="px-4 py-3">الباقة</th><th class="px-4 py-3">المدة</th><th class="px-4 py-3">السعر ($)</th><th class="px-4 py-3">حفظ</th></tr>
+                </thead>
+                <tbody id="plans-tbody" class="divide-y divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-keys" class="hidden space-y-6">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+            <h3 class="font-bold text-white mb-4">إنشاء مفتاح مباشر (بدون خصم رصيد - للأونر)</h3>
+            <form id="owner-key-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <input id="ok-label" type="text" placeholder="اسم المفتاح / ملاحظة" class="rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white" />
+              <select id="ok-days" class="rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white">
+                <option value="1">يوم واحد (1d)</option>
+                <option value="3">3 أيام (3d)</option>
+                <option value="15">15 يوماً (15d)</option>
+                <option value="30" selected>شهر / 30 يوم (30d)</option>
+                <option value="0">دائم (0)</option>
+              </select>
+              <select id="ok-type" class="rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white">
+                <option value="VIP">VIP</option>
+                <option value="Gold">Gold</option>
+                <option value="Pro">Pro</option>
+                <option value="Trial">Trial</option>
+              </select>
+              <button type="submit" class="rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold py-2.5 px-4 text-sm text-white">إنشاء مفتاح</button>
+            </form>
+            <div id="owner-new-key" class="hidden mt-4 rounded-xl bg-emerald-500/10 border border-emerald-500/40 p-4 font-mono text-sm text-emerald-200 select-all"></div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-800"><h3 class="font-bold text-white">جميع المفاتيح</h3></div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-right">
+                <thead class="bg-slate-950/60 text-slate-400 text-xs">
+                  <tr><th class="px-4 py-3">الكود</th><th class="px-4 py-3">الاسم</th><th class="px-4 py-3">النوع</th><th class="px-4 py-3">السعر</th><th class="px-4 py-3">المنشئ</th><th class="px-4 py-3">الانتهاء</th></tr>
+                </thead>
+                <tbody id="owner-keys-tbody" class="divide-y divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-tx" class="hidden">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-800"><h3 class="font-bold text-white">سجل معاملات الأرصدة</h3></div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-right">
+                <thead class="bg-slate-950/60 text-slate-400 text-xs">
+                  <tr><th class="px-4 py-3">الأدمن</th><th class="px-4 py-3">التغيير</th><th class="px-4 py-3">الرصيد بعد</th><th class="px-4 py-3">السبب</th><th class="px-4 py-3">التاريخ</th></tr>
+                </thead>
+                <tbody id="tx-tbody" class="divide-y divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const fmtUsd = (cents) => '$' + (Number(cents || 0) / 100).toFixed(2);
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function showToast(msg, type='info') {
+      const b = $('toast');
+      b.className = 'mx-4 sm:mx-6 mt-4 rounded-xl px-4 py-3 text-sm border ' + (
+        type === 'error' ? 'bg-rose-500/15 border-rose-500/40 text-rose-200' :
+        type === 'success' ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200' :
+        'bg-indigo-500/15 border-indigo-500/40 text-indigo-200'
+      );
+      b.textContent = msg;
+      b.classList.remove('hidden');
+      setTimeout(() => b.classList.add('hidden'), 3500);
+    }
+
+    async function api(url, opts={}) {
+      const r = await fetch(url, { credentials:'include', cache:'no-store', headers:{'Content-Type':'application/json',...(opts.headers||{})}, ...opts });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'خطأ في الطلب');
+      return d;
+    }
+
+    const titles = { overview:'النظرة العامة', admins:'الأدمنز والأرصدة', pricing:'أسعار الباقات', keys:'إنشاء ومراقبة المفاتيح', tx:'سجل الأرصدة' };
+    function switchSec(sec) {
+      Object.keys(titles).forEach(k => $('sec-' + k).classList.toggle('hidden', k !== sec));
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const on = b.dataset.sec === sec;
+        b.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium ' + (on ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800/80');
+      });
+      $('page-title').textContent = titles[sec];
+      $('sidebar').classList.add('translate-x-full');
+      $('sidebar-backdrop').classList.add('hidden');
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchSec(b.dataset.sec)));
+    $('open-sidebar-btn').addEventListener('click', () => { $('sidebar').classList.remove('translate-x-full'); $('sidebar-backdrop').classList.remove('hidden'); });
+    $('close-sidebar-btn').addEventListener('click', () => { $('sidebar').classList.add('translate-x-full'); $('sidebar-backdrop').classList.add('hidden'); });
+    $('sidebar-backdrop').addEventListener('click', () => { $('sidebar').classList.add('translate-x-full'); $('sidebar-backdrop').classList.add('hidden'); });
+
+    async function loadAll() {
+      const [ov, adm, pl, keys, tx] = await Promise.all([
+        api('/api/owner/overview'),
+        api('/api/owner/admins'),
+        api('/api/owner/plans'),
+        api('/api/keys'),
+        api('/api/owner/transactions')
+      ]);
+      $('st-admins').textContent = ov.admins.total_admins;
+      $('st-balances').textContent = fmtUsd(ov.admins.total_admins_balance_cents);
+      $('st-keys').textContent = ov.keys.total;
+      $('st-spent').textContent = fmtUsd(ov.spent_cents);
+
+      $('admins-tbody').innerHTML = (adm.admins || []).map(a => `
+        <tr>
+          <td class="px-4 py-3 font-semibold text-white">${esc(a.username)}</td>
+          <td class="px-4 py-3 text-xs text-slate-300">${esc(a.role)}</td>
+          <td class="px-4 py-3 font-mono text-emerald-300">${fmtUsd(a.balance_cents)}</td>
+          <td class="px-4 py-3 text-xs">${a.keys_count}</td>
+          <td class="px-4 py-3 font-mono text-xs text-amber-300">${fmtUsd(a.spent_cents)}</td>
+          <td class="px-4 py-3 flex items-center gap-2">
+            <button data-topup="${a.id}" data-user="${esc(a.username)}" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs">+ رصيد</button>
+            ${a.role !== 'Owner' ? `<button data-del="${a.id}" data-user="${esc(a.username)}" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs">حذف</button>` : ''}
+          </td>
+        </tr>
+      `).join('');
+
+      $('plans-tbody').innerHTML = (pl.plans || []).map(p => `
+        <tr>
+          <td class="px-4 py-3 font-mono text-indigo-300">${esc(p.code)}</td>
+          <td class="px-4 py-3">${esc(p.label)}</td>
+          <td class="px-4 py-3"><input type="number" step="0.01" min="0" value="${(p.price_cents/100).toFixed(2)}" data-plan-price="${p.code}" class="w-28 rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1 text-sm text-white" /></td>
+          <td class="px-4 py-3"><button data-save-plan="${p.code}" class="px-3 py-1 rounded-lg bg-indigo-600 text-xs text-white">حفظ</button></td>
+        </tr>
+      `).join('');
+
+      $('owner-keys-tbody').innerHTML = (keys.keys || []).map(k => `
+        <tr>
+          <td class="px-4 py-3 font-mono text-indigo-300">${esc(k.key_prefix)}</td>
+          <td class="px-4 py-3">${esc(k.label || '—')}</td>
+          <td class="px-4 py-3 text-xs">${esc(k.key_type)}</td>
+          <td class="px-4 py-3 font-mono text-xs">${fmtUsd(k.price_cents)}</td>
+          <td class="px-4 py-3 text-xs text-slate-300">${esc(k.created_by_username || '—')}</td>
+          <td class="px-4 py-3 text-xs text-slate-400">${k.expires_at ? new Date(k.expires_at).toLocaleDateString('ar') : 'دائم'}</td>
+        </tr>
+      `).join('');
+
+      $('tx-tbody').innerHTML = (tx.transactions || []).map(t => `
+        <tr>
+          <td class="px-4 py-3 font-semibold text-white">${esc(t.admin_username)}</td>
+          <td class="px-4 py-3 font-mono text-xs ${Number(t.delta_cents)>=0?'text-emerald-300':'text-rose-300'}">${Number(t.delta_cents)>=0?'+':''}${fmtUsd(t.delta_cents)}</td>
+          <td class="px-4 py-3 font-mono text-xs">${fmtUsd(t.balance_after_cents)}</td>
+          <td class="px-4 py-3 text-xs text-slate-300">${esc(t.reason)}</td>
+          <td class="px-4 py-3 text-xs text-slate-400">${new Date(t.created_at).toLocaleDateString('ar')}</td>
+        </tr>
+      `).join('');
+    }
+
+    $('create-admin-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await api('/api/owner/admins', {
+          method: 'POST',
+          body: JSON.stringify({
+            username: $('new-adm-user').value.trim(),
+            password: $('new-adm-pass').value,
+            initial_balance_usd: Number($('new-adm-bal').value || 0)
+          })
+        });
+        $('new-adm-user').value = ''; $('new-adm-pass').value = '';
+        showToast('تم إنشاء حساب الأدمن وتحديد رصيده.', 'success');
+        await loadAll();
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+
+    $('admins-tbody').addEventListener('click', async (e) => {
+      const topBtn = e.target.closest('[data-topup]');
+      const delBtn = e.target.closest('[data-del]');
+      try {
+        if (topBtn) {
+          const val = prompt(`أدخل مبلغ الشحن بالدولار لـ ${topBtn.dataset.user} (مثال: 20):`);
+          if (val === null) return;
+          await api(`/api/owner/admins/${encodeURIComponent(topBtn.dataset.topup)}/balance`, {
+            method: 'POST', body: JSON.stringify({ amount_usd: Number(val), reason: 'شحن رصيد من الأونر' })
+          });
+          showToast('تم تحديث الرصيد.', 'success');
+          await loadAll();
+        } else if (delBtn) {
+          if (!confirm(`حذف الحساب "${delBtn.dataset.user}"؟`)) return;
+          await api(`/api/owner/admins/${encodeURIComponent(delBtn.dataset.del)}`, { method: 'DELETE' });
+          showToast('تم حذف الحساب.', 'success');
+          await loadAll();
+        }
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+
+    $('plans-tbody').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-save-plan]');
+      if (!btn) return;
+      const code = btn.dataset.savePlan;
+      const input = document.querySelector(`[data-plan-price="${code}"]`);
+      try {
+        await api(`/api/owner/plans/${encodeURIComponent(code)}`, {
+          method: 'PUT', body: JSON.stringify({ price_usd: Number(input.value), active: true })
+        });
+        showToast(`تم تحديث سعر الباقة ${code}.`, 'success');
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+
+    $('owner-key-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const d = await api('/api/owner/keys', {
+          method: 'POST',
+          body: JSON.stringify({
+            label: $('ok-label').value.trim(),
+            days: Number($('ok-days').value),
+            key_type: $('ok-type').value
+          })
+        });
+        $('owner-new-key').textContent = `تم إنشاء المفتاح: ${d.key}`;
+        $('owner-new-key').classList.remove('hidden');
+        $('ok-label').value = '';
+        showToast('تم إنشاء المفتاح.', 'success');
+        await loadAll();
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+
+    $('logout-btn').addEventListener('click', async () => {
+      await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+      location.href = '/';
+    });
+
+    (async () => {
+      try {
+        const me = await api('/api/auth/me');
+        if (me.admin.role !== 'Owner' && me.admin.role !== 'Super Admin') { location.href = '/admin'; return; }
+        $('owner-badge').textContent = `متصل: ${me.admin.username}`;
+        await loadAll();
+      } catch (_) { location.href = '/'; }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RABH VIP — لوحة الأدمن (توليد المفاتيح)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: { brand: { 500: '#6366f1', 600: '#4f46e5' } }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <aside class="w-full lg:w-72 bg-slate-900 border-b lg:border-b-0 lg:border-l border-slate-800 flex flex-col">
+      <div class="h-16 px-5 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-bold">R</div>
+          <div>
+            <div class="font-bold text-sm text-white">RABH VIP Admin</div>
+            <div id="adm-badge" class="text-[11px] text-emerald-400">متصل</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="px-3 py-1.5 rounded-xl text-xs bg-rose-500/15 text-rose-300 border border-rose-500/30">خروج</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4">
+          <div class="text-xs text-slate-400">رصيدك الحالي</div>
+          <div id="adm-balance" class="text-3xl font-extrabold text-emerald-400 mt-1">$0.00</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
+            <div class="text-[11px] text-slate-400">المفاتيح</div>
+            <div id="adm-keys-count" class="text-lg font-bold text-white mt-0.5">0</div>
+          </div>
+          <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
+            <div class="text-[11px] text-slate-400">المصروف</div>
+            <div id="adm-spent" class="text-lg font-bold text-amber-400 mt-0.5">$0.00</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-4 sm:p-6 space-y-6 max-w-6xl w-full mx-auto">
+      <div id="toast" class="hidden rounded-xl px-4 py-3 text-sm border"></div>
+
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6">
+        <h1 class="text-lg font-bold text-white mb-1">توليد مفتاح جديد</h1>
+        <p class="text-xs text-slate-400 mb-5">يتم خصم سعر المدة مباشرة من رصيدك عند التوليد.</p>
+
+        <form id="gen-form" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs text-slate-300 mb-1.5">اسم المفتاح</label>
+            <input id="key-label" type="text" required placeholder="مثال: عميل VIP"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1.5">المدة والسعر</label>
+            <select id="key-plan" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+              <option value="1d" data-price="100">يوم واحد — $1.00</option>
+              <option value="3d" data-price="250">3 أيام — $2.50</option>
+              <option value="15d" data-price="500">15 يوماً — $5.00</option>
+              <option value="30d" data-price="700" selected>شهر (30 يوم) — $7.00</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1.5">نوع المفتاح</label>
+            <select id="key-type" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+              <option value="VIP">VIP</option>
+              <option value="Gold">Gold</option>
+              <option value="Pro">Pro</option>
+              <option value="Trial">Trial</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+            <div id="price-preview" class="text-xs text-slate-300">السعر المطلوب: <span class="font-mono text-indigo-300 font-bold">$7.00</span></div>
+            <button type="submit" id="gen-btn" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white">توليد المفتاح وخصم الرصيد</button>
+          </div>
+        </form>
+
+        <div id="gen-result" class="hidden mt-5 rounded-xl bg-emerald-500/10 border border-emerald-500/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs text-emerald-300">تم توليد المفتاح بنجاح:</div>
+            <div id="gen-key-val" class="font-mono text-lg text-white mt-0.5 select-all"></div>
+          </div>
+          <button id="copy-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white">نسخ المفتاح</button>
+        </div>
+      </section>
+
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-800"><h2 class="font-bold text-white">المفاتيح التي قمت بتوليدها</h2></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right">
+            <thead class="bg-slate-950/60 text-slate-400 text-xs">
+              <tr><th class="px-4 py-3">الكود</th><th class="px-4 py-3">الاسم</th><th class="px-4 py-3">النوع</th><th class="px-4 py-3">السعر</th><th class="px-4 py-3">الانتهاء</th></tr>
+            </thead>
+            <tbody id="keys-tbody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-800"><h2 class="font-bold text-white">سجل رصيدك</h2></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-right">
+            <thead class="bg-slate-950/60 text-slate-400 text-xs">
+              <tr><th class="px-4 py-3">الحركة</th><th class="px-4 py-3">الرصيد بعد</th><th class="px-4 py-3">التفاصيل</th><th class="px-4 py-3">التاريخ</th></tr>
+            </thead>
+            <tbody id="tx-tbody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const fmtUsd = (c) => '$' + (Number(c || 0) / 100).toFixed(2);
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function showToast(msg, type='info') {
+      const b = $('toast');
+      b.className = 'rounded-xl px-4 py-3 text-sm border ' + (
+        type === 'error' ? 'bg-rose-500/15 border-rose-500/40 text-rose-200' :
+        type === 'success' ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200' :
+        'bg-indigo-500/15 border-indigo-500/40 text-indigo-200'
+      );
+      b.textContent = msg; b.classList.remove('hidden');
+      setTimeout(() => b.classList.add('hidden'), 3500);
+    }
+
+    async function api(url, opts={}) {
+      const r = await fetch(url, { credentials:'include', cache:'no-store', headers:{'Content-Type':'application/json',...(opts.headers||{})}, ...opts });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'خطأ في الطلب');
+      return d;
+    }
+
+    let plansMap = {};
+    async function loadPlans() {
+      const d = await api('/api/plans');
+      plansMap = {};
+      $('key-plan').innerHTML = (d.plans || []).map(p => {
+        plansMap[p.code] = Number(p.price_cents);
+        return `<option value="${esc(p.code)}">${esc(p.label)} — ${fmtUsd(p.price_cents)}</option>`;
+      }).join('');
+      updatePricePreview();
+    }
+
+    function updatePricePreview() {
+      const code = $('key-plan').value;
+      const cents = plansMap[code] ?? 0;
+      $('price-preview').innerHTML = `السعر المطلوب: <span class="font-mono text-indigo-300 font-bold">${fmtUsd(cents)}</span>`;
+    }
+    $('key-plan').addEventListener('change', updatePricePreview);
+
+    async function loadData() {
+      const [me, keys, tx] = await Promise.all([api('/api/admin/me'), api('/api/keys'), api('/api/admin/transactions')]);
+      $('adm-badge').textContent = `متصل: ${me.admin.username}`;
+      $('adm-balance').textContent = fmtUsd(me.admin.balance_cents);
+      $('adm-keys-count').textContent = me.stats.total_keys;
+      $('adm-spent').textContent = fmtUsd(me.stats.total_spent_cents);
+
+      $('keys-tbody').innerHTML = (keys.keys || []).map(k => `
+        <tr>
+          <td class="px-4 py-3 font-mono text-indigo-300">${esc(k.key_prefix)}</td>
+          <td class="px-4 py-3">${esc(k.label || '—')}</td>
+          <td class="px-4 py-3 text-xs">${esc(k.key_type)}</td>
+          <td class="px-4 py-3 font-mono text-xs">${fmtUsd(k.price_cents)}</td>
+          <td class="px-4 py-3 text-xs text-slate-400">${k.expires_at ? new Date(k.expires_at).toLocaleDateString('ar') : 'دائم'}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">لا توجد مفاتيح بعد</td></tr>';
+
+      $('tx-tbody').innerHTML = (tx.transactions || []).map(t => `
+        <tr>
+          <td class="px-4 py-3 font-mono text-xs ${Number(t.delta_cents)>=0?'text-emerald-300':'text-rose-300'}">${Number(t.delta_cents)>=0?'+':''}${fmtUsd(t.delta_cents)}</td>
+          <td class="px-4 py-3 font-mono text-xs">${fmtUsd(t.balance_after_cents)}</td>
+          <td class="px-4 py-3 text-xs text-slate-300">${esc(t.reason)}</td>
+          <td class="px-4 py-3 text-xs text-slate-400">${new Date(t.created_at).toLocaleDateString('ar')}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">لا توجد حركات بعد</td></tr>';
+    }
+
+    $('gen-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('gen-btn').disabled = true;
+      try {
+        const d = await api('/api/admin/keys/generate', {
+          method: 'POST',
+          body: JSON.stringify({
+            label: $('key-label').value.trim(),
+            plan_code: $('key-plan').value,
+            key_type: $('key-type').value
+          })
+        });
+        $('gen-key-val').textContent = d.key;
+        $('gen-result').classList.remove('hidden');
+        $('key-label').value = '';
+        showToast(`تم توليد المفتاح وخصم ${fmtUsd(d.price_cents)}.`, 'success');
+        await loadData();
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        $('gen-btn').disabled = false;
+      }
+    });
+
+    $('copy-btn').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = $('gen-key-val').textContent;
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('تم نسخ المفتاح.', 'success');
+    });
+
+    $('logout-btn').addEventListener('click', async () => {
+      await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+      location.href = '/';
+    });
+
+    (async () => {
+      try {
+        await api('/api/auth/me');
+        await loadPlans();
+        await loadData();
+      } catch (_) { location.href = '/'; }
+    })();
+  </script>
+</body>
+</html>
